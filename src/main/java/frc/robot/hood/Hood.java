@@ -25,12 +25,13 @@ public class Hood extends MotoredSubsystem {
         super(namespaceName, motor);
         this.motor = motor;
         configureMotor();
+        configureDashboard();
     }
 
     public void configureMotor() {
         motor.setEncoderConversionFactor(HoodConstants.ENCODER_CONVERSION_FACTOR);
         motor.setIdleMode(UnifiedIdleMode.BRAKE);
-        motor.setInverted(HoodConstants.FALSE);
+        motor.setInverted(HoodConstants.INVERTED);
     }
 
     public void setEncoderPosition(double newPosition) {
@@ -45,10 +46,12 @@ public class Hood extends MotoredSubsystem {
     @Override
     public void periodic() {
         super.periodic();
-        SetHoodAngle.updateNamespace();
+        if (HoodConstants.UPDATE_PID_PERIODICALLY) {
+            SetHoodAngle.updateNamespace();
+        }
     }
 
-    public void configureDashboerd() {
+    public void configureDashboard() {
         namespace.publishDouble("velocity", () -> motor.get(SetpointType.VELOCITY));
     }
 }

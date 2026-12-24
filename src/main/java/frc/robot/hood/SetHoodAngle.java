@@ -12,11 +12,8 @@ import java.util.function.Supplier;
 public class SetHoodAngle extends MoveMotoredSubsystemWithPID {
 
     private static final Namespace namespace = new RootNamespace("set hood angle");
-    private static final Supplier<ClosedLoopSettings> closedLoopSettings = namespace.addClosedLoopNamespace(
-            new ClosedLoopSettings(
-                    new PIDSettings(0, 0),
-                    new FFSettings(0, 0, 0, FFController.ControlMode.LINEAR_POSITION),
-                    new SetpointSettings(0, 0)));
+    private static final Supplier<ClosedLoopSettings> closedLoopSettings = namespace.addClosedLoopNamespace
+            (HoodConstants.CLOSED_LOOP_SETTINGS);
 
 
     public SetHoodAngle(String commandName, MotoredSubsystem subsystem, Supplier<Double> angleDegrees) {
