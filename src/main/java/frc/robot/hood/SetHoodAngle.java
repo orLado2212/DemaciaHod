@@ -9,7 +9,7 @@ import spikeslib.motors.unified.SetpointType;
 
 import java.util.function.Supplier;
 
-public class HoodAngle extends MoveMotoredSubsystemWithPID {
+public class SetHoodAngle extends MoveMotoredSubsystemWithPID {
 
     private static final Namespace namespace = new RootNamespace("set hood angle");
     private static final Supplier<ClosedLoopSettings> closedLoopSettings = namespace.addClosedLoopNamespace(
@@ -19,7 +19,11 @@ public class HoodAngle extends MoveMotoredSubsystemWithPID {
                     new SetpointSettings(0, 0)));
 
 
-    public HoodAngle(String commandName, MotoredSubsystem subsystem, Supplier<Double> angleDegrees) {
+    public SetHoodAngle(String commandName, MotoredSubsystem subsystem, Supplier<Double> angleDegrees) {
         super(commandName, subsystem, SetpointType.POSITION, angleDegrees, closedLoopSettings);
+    }
+
+    public static void updateNamespace() {
+        namespace.update();
     }
 }
